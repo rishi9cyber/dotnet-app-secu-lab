@@ -1,0 +1,24 @@
+name: .NET validation
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - name: Restore
+        run: dotnet restore tests/SecurityLab.Tests/SecurityLab.Tests.csproj
+      - name: Build
+        run: dotnet build tests/SecurityLab.Tests/SecurityLab.Tests.csproj --configuration Release --no-restore
+      - name: Run tests
+        run: dotnet test tests/SecurityLab.Tests/SecurityLab.Tests.csproj --configuration Release --no-build
